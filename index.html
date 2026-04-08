@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hala Restaurant & Lounge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav img {
+    height: 180px;
+    margin-right: 20px;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* COMING SOON BOX */
+.coming-box {
+    margin-top: 30px;
+    display: inline-block;
+    padding: 14px 40px;
+    border: 1px solid gold;
+    color: gold;
+    letter-spacing: 6px;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+/* TAGLINE */
+.tagline {
+    margin-top: 25px;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background-image: url('store-night.jpg');
+    background-position: center 30%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    animation: zoomBg 20s ease-in-out infinite alternate;
+}
+
+.overlay {
+    position: absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9));
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: auto;
+}
+
+.hero img {
+    display: block;
+    margin: 0 auto;
+    width: 650px;
+    max-width: 90%;
+}
+
+/* ADD THIS RIGHT HERE */
+.coming-box,
+.tagline,
+.btn {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-top: 90px;
+}
+
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: gold;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* MENU GRID */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.menu-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+/* SLIDER */
+.slider {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slides {
+    display: flex;
+    width: max-content;
+    animation: scroll 35s linear infinite;
+}
+
+.slides img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    background: black;
+}
+/* ANIMATION */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* CONTACT */
+.contact p {
+    margin: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    padding: 20px;
+    text-align: center;
+}
+
+/* BACKGROUND ZOOM ANIMATION */
+@keyframes zoomBg {
+    0% {
+        background-size: 100%;
+        background-position: center 32%;
+    }
+    100% {
+        background-size: 110%;
+        background-position: center 28%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <img src="logo.png" class="hero-logo">
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <img src="logo.png" class="hero-logo">
+
+        <div class="coming-box">Coming Soon</div>
+
+        <p class="tagline">
+            Fine Dining • Luxury Hookah • Late Night Vibes
+        </p>
+
+        <button class="btn" onclick="window.location.href='#contact'">
+            Reserve Now
+        </button>
+
+    </div>
+</div>
+
+<section id="menu" class="section">
+    <h2>Our Menu</h2>
+    <div class="menu-grid">
+        <div class="menu-card">🍽️ Biryani</div>
+        <div class="menu-card">🍽️ BBQ Platters</div>
+        <div class="menu-card">☕ Coffee & Desserts</div>
+        <div class="menu-card">💨 Premium Hookah</div>
+    </div>
+</section>
+
+<section id="gallery" class="section">
+    <h2>Gallery</h2>
+
+    <div class="slider">
+    <div class="slides">
+        <img src="store.jpg">
+        <img src="store-night.jpg">
+        <img src="store.jpg">
+
+        <!-- DUPLICATE (IMPORTANT for smooth loop) -->
+        <img src="store.jpg">
+        <img src="store-night.jpg">
+        <img src="store.jpg">
+    </div>
+</div>
+</section>
+
+<section id="contact" class="section contact">
+    <h2>Contact</h2>
+    <p>📍 15801 Rolater Rd, Frisco, TX</p>
+    <p>📞 123-345-6789</p>
+</section>
+
+<footer>
+    <p>© 2026 Hala Restaurant & Lounge</p>
+</footer>
+
+</body>
+</html>
